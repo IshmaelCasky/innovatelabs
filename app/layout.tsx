@@ -4,6 +4,7 @@ import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import SmoothScrolling from "../components/providers/SmoothScrolling";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -40,7 +41,9 @@ export default function RootLayout({
       <body
         className={`${newsreader.className} ${inter.variable} ${jetbrainsMono.variable} antialiased selection:bg-black selection:text-white text-black bg-white`}
       >
-        {children}
+        <SmoothScrolling>
+            {children}
+        </SmoothScrolling>
       </body>
     </html>
   );

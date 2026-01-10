@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${newsreader.className} ${inter.variable} ${jetbrainsMono.variable} antialiased selection:bg-black selection:text-white text-black bg-white`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased selection:bg-black selection:text-white text-black bg-white`}
       >
         <SmoothScrolling>
             {children}

@@ -72,65 +72,65 @@ export default function Navigation({ scrollToSection }: NavigationProps) {
       onMouseLeave={() => setIsExpertiseOpen(false)}
     >
       {/* Main Bar */}
-      <nav className="relative z-50 text-sm font-medium tracking-tight bg-white/95 w-full border-gray-100 border-b py-3 px-6 md:px-12 backdrop-blur-sm grid grid-cols-2 md:grid-cols-[0.85fr_1fr_1.15fr] items-center">
-        
-        {/* Left: Brand */}
-        <div className="flex justify-start">
-          <button
-            onClick={() => handleNavigation("hero")}
-            className="uppercase cursor-pointer text-base font-bold tracking-tighter"
-          >
-            INNOVATELABS
-          </button>
-        </div>
-
-        {/* Center: Expertise (Desktop only) */}
-        <div 
-            className="hidden md:flex justify-center"
-            onMouseEnter={() => setIsExpertiseOpen(true)}
-        >
-          <div
-            className={`group flex items-center gap-2 cursor-pointer py-2 transition-colors ${
-              isExpertiseOpen ? "text-black opacity-100" : "text-gray-600 hover:text-black"
-            }`}
-          >
-            {/* Slide Text for Expertise */}
-            <div className="relative overflow-hidden h-[1.1em]">
-                <div className="relative transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
-                    <span className="block leading-[1.1]">Expertise</span>
-                    <span className="block absolute top-full left-0 w-full leading-[1.1]">Expertise</span>
-                </div>
-            </div>
-            
-            <span className={`rounded-full p-1 transition-all duration-300 ${isExpertiseOpen ? "rotate-180 bg-black text-white" : "bg-gray-100 text-black"}`}>
-                <ArrowDown size={14} />
-            </span>
-          </div>
-        </div>
-
-        {/* Right: Nav Links (Desktop) */}
-        <div className="hidden md:flex justify-end gap-8 text-gray-600">
-           <FlipLink onClick={() => handleNavigation("work")} className="hover:text-black transition-colors">
-            Work
-          </FlipLink>
-          <FlipLink onClick={() => handleNavigation("/about")} className="hover:text-black transition-colors">
-            About
-          </FlipLink>
-          <FlipLink onClick={() => handleNavigation("/contact")} className="hover:text-black transition-colors">
-            Contact
-          </FlipLink>
-        </div>
-
-        {/* Mobile Hamburger (Right aligned on mobile) */}
-        <div className="flex md:hidden justify-end">
-             <button
-            onClick={toggleMobileMenu}
-            className="p-1"
+      <nav className="relative z-50 text-sm font-medium tracking-tight bg-white/95 w-full border-gray-100 border-b py-3 backdrop-blur-sm">
+        <div className="w-full max-w-[85%] md:max-w-[80%] mx-auto grid grid-cols-2 md:grid-cols-[0.85fr_1fr_1.15fr] items-center">
+            {/* Left: Brand */}
+            <div className="flex justify-start">
+            <button
+                onClick={() => handleNavigation("hero")}
+                className="cursor-pointer text-base font-bold tracking-tighter"
             >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                Innovate Labs
             </button>
-        </div>
+            </div>
 
+            {/* Center: Expertise (Desktop only) */}
+            <div 
+                className="hidden md:flex justify-center"
+                onMouseEnter={() => setIsExpertiseOpen(true)}
+            >
+            <div
+                className={`group flex items-center gap-2 cursor-pointer py-2 transition-colors ${
+                isExpertiseOpen ? "text-black opacity-100" : "text-gray-600 hover:text-black"
+                }`}
+            >
+                {/* Slide Text for Expertise */}
+                <div className="relative overflow-hidden h-[1.1em]">
+                    <div className="relative transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+                        <span className="block leading-[1.1]">Expertise</span>
+                        <span className="block absolute top-full left-0 w-full leading-[1.1]">Expertise</span>
+                    </div>
+                </div>
+                
+                <span className={`rounded-full p-1 transition-all duration-300 ${isExpertiseOpen ? "rotate-180 bg-black text-white" : "bg-gray-100 text-black"}`}>
+                    <ArrowDown size={14} />
+                </span>
+            </div>
+            </div>
+
+            {/* Right: Nav Links (Desktop) */}
+            <div className="hidden md:flex justify-end gap-8 text-gray-600">
+            <FlipLink onClick={() => handleNavigation("work")} className="hover:text-black transition-colors">
+                Work
+            </FlipLink>
+            <FlipLink onClick={() => handleNavigation("/about")} className="hover:text-black transition-colors">
+                About
+            </FlipLink>
+            <FlipLink onClick={() => handleNavigation("/contact")} className="hover:text-black transition-colors">
+                Contact
+            </FlipLink>
+            </div>
+
+            {/* Mobile Hamburger (Right aligned on mobile) */}
+            <div className="flex md:hidden justify-end">
+                <button
+                onClick={toggleMobileMenu}
+                className="p-1"
+                >
+                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                </button>
+            </div>
+        </div>
       </nav>
 
       <div
@@ -138,7 +138,7 @@ export default function Navigation({ scrollToSection }: NavigationProps) {
           isExpertiseOpen ? "translate-y-0" : "-translate-y-full pointer-events-none"
         }`}
       >
-        <div className="w-full px-6 md:px-12 py-20 grid grid-cols-2 md:grid-cols-[0.85fr_1fr_1.15fr]">
+        <div className="w-full max-w-[85%] md:max-w-[80%] mx-auto py-20 grid grid-cols-2 md:grid-cols-[0.85fr_1fr_1.15fr]">
              {/* Middle Column for Content */}
              <div className="col-start-2 flex justify-center">
                 <div className="flex flex-col items-start gap-1">
@@ -149,9 +149,9 @@ export default function Navigation({ scrollToSection }: NavigationProps) {
                         { label: "Custom Solutions", href: "/contact" }
                     ].map((item, index) => (
                         <button
-                            key={item.label}
+                            key={`${item.label}-${isExpertiseOpen}`}
                             onClick={() => handleNavigation(item.href)}
-                            style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}
+                            style={{ animationDelay: `${(index * 50) + 100}ms`, animationFillMode: 'both' }}
                             className={`text-2xl md:text-3xl font-bold tracking-tight hover:text-gray-500 text-left leading-tight ${
                                 isExpertiseOpen 
                                 ? "animate-slide-up-enter" 

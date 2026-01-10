@@ -17,7 +17,7 @@ p, .p-text { font-size: 1.125rem; line-height: 1.6; }
 
 /* Fonts setup */
 .font-sans {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 @keyframes slide-up-enter {

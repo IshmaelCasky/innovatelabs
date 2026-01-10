@@ -1,14 +1,14 @@
 "use client";
 
-import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import SmoothScrolling from "../components/providers/SmoothScrolling";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased selection:bg-black selection:text-white text-black bg-white`}
+        className={`${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased selection:bg-black selection:text-white text-black bg-white`}
       >
         <SmoothScrolling>
             {children}
